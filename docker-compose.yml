@@ -1,0 +1,34 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  app-1:
+    build: .
+    environment:
+      - INSTANCE_ID=1
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  app-2:
+    build: .
+    environment:
+      - INSTANCE_ID=2
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  app-3:
+    build: .
+    environment:
+      - INSTANCE_ID=3
+    depends_on:
+      redis:
+        condition: service_healthy

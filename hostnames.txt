@@ -1,0 +1,10 @@
+web-01
+web-02
+db-primary
+db-replica
+worker-01
+worker-02
+gateway-01
+cache-node
+queue-processor
+auth-service
